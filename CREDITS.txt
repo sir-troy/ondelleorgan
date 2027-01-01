@@ -1,0 +1,12 @@
+ONDELLE ORGAN HALL: where the music in works.js comes from
+
+Every composition is in the public domain. Every digital score used here was given to the public domain (or CC0) by the people who typed it in. Thank you to all of them.
+
+Organ works: the Mutopia Project, www.mutopiaproject.org
+Typeset by Urs Metzger, Pierre Pouillon, Tim Knigge, Gérard Gréco, Dieter Leber, Pierre Masson, Hans Fugal, Felix Braun, Cyprien Lecourt and others.
+
+Concert favourites: the Mutopia Project (scores marked public domain or CC0) and the OpenScore Lieder Corpus (CC0), www.openscore.cc. Arranged here for two manuals and pedals.
+
+Hymns and carols: the Open Hymnal Project, public domain, openhymnal.org
+
+The short tunes (songs.js) are arrangements made for Ondelle.

@@ -13,7 +13,7 @@ Ondelle Organ Hall is a playable organ in your browser with twenty consoles, eac
 3. On the computer keyboard, the home row plays a manual and the bottom row plays the pedals.
 4. For MIDI, open the hall in Chrome or Edge, allow MIDI, pick how many keyboards you have, then press one key on each so the hall knows which is which.
 5. Use an expression pedal (CC 7 or CC 11) to open and close the swell box.
-6. Pick a song from the Song library (50 public-domain songs) to hear it on the console: melody on the selected manual, chords on the other manual, bass on the pedals.
+6. Pick from the Song library: 84 complete public-domain pieces for two hands and feet, from Bach to Christmas carols, and 50 short tunes. The keys move as it plays.
 7. Press Open MIDI file to hear a .mid file on the console you chose. Channel 1 plays the selected manual, channel 2 the other manual and channel 3 the pedals. Draw some stops first.
 
 ## Privacy
