@@ -10,7 +10,7 @@ window.USEFUL_VERSION_LOG = {
         "Record a video of your performance with the whole console in the picture: portrait for reels, landscape for YouTube, or the sound alone",
         "Up to three MIDI keyboards and a MIDI pedalboard; opens MIDI files",
         "Song library: 134 pieces. 84 are complete, for two hands and feet: Bach, Buxtehude, Mendelssohn, hymns and carols with three verses, concert favourites. 50 are short tunes",
-        "Every console has a new name, from Aurelia to Celestine",
+        "Every console has a new name, from Amber Light to Celestial",
         "Recordings carry their title, the player, Ondelle Organ and a cover inside the file. Playing by hand? Name the recording before you save it",
         "Play from the computer keyboard, switch manuals with the arrow keys or Q, hold notes with Space. Every key is listed under the console",
         "Apps for Windows and Mac"

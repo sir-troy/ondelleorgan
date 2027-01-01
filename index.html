@@ -26,6 +26,7 @@
 <script src="version-log.js"></script>
 <script src="songs.js"></script>
 <script src="works.js" defer></script>
+<script src="video-file.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Marcellus&family=Space+Grotesk:wght@400;500;600&display=block" rel="stylesheet">
 <style>
@@ -397,18 +398,18 @@ body.darkui{--room:#120d0a;--ink:#efe6d8;--mute:#ad9f8c;--lit:#ffd98a}
 .rack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:stretch;margin-bottom:14px}
 .plate{border-radius:12px;padding:14px 18px;background:var(--plate);box-shadow:inset 0 2px 10px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.15);display:flex;flex-direction:column;justify-content:center}
 .plate h2{margin:0;font:400 clamp(24px,3vw,34px)/1.05 Marcellus,serif;color:var(--lit)}
-.plate p{margin:4px 0 0;font-size:14px;opacity:.8}
-.lcd{position:relative;border-radius:12px;background:#0b0f0d;box-shadow:inset 0 0 0 3px rgba(0,0,0,.5),inset 0 4px 14px rgba(0,0,0,.7);min-height:110px;overflow:hidden;color:var(--lit)}
+.plate p{margin:4px 0 0;font-size:14px;color:#f3e9d8;opacity:.8}
+.lcd{position:relative;border-radius:12px;background:#0b0f0d;box-shadow:inset 0 0 0 3px rgba(0,0,0,.5),inset 0 4px 14px rgba(0,0,0,.7);min-height:110px;overflow:hidden;color:var(--lit);display:grid;align-items:end}
 .lcd canvas{position:absolute;inset:0;width:100%;height:100%}
 .lcd .r1{position:absolute;left:14px;right:14px;top:10px;display:flex;justify-content:space-between;gap:10px;font-size:13px;opacity:.8}
-.lcd .r2{position:absolute;left:14px;right:14px;bottom:8px;font:400 clamp(20px,2.6vw,28px)/1.15 Marcellus,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 12px currentColor}
+.lcd .r2{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,45%),1fr));gap:4px 14px;padding:34px 14px 10px;text-align:left}.lcd .r2 p{margin:0;min-width:0}.lcd .r2 i{display:block;font:500 13px/1.2 "Space Grotesk",sans-serif;opacity:.7}.lcd .r2 b{display:block;font:400 24px/1.2 Marcellus,serif;height:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 12px currentColor}.lcd .r2 .hint{grid-column:1/-1}.lcd[data-hold] #reg::after{content:' · Hold'}
 @media(max-width:700px){.rack{grid-template-columns:1fr}}
 </style>
   <div class="console" id="console">
     <div id="facade"></div>
     <div class="rack">
       <div class="plate"><h2 id="cname"></h2><p id="cdesc"></p></div>
-      <div class="lcd"><canvas id="scope" aria-hidden="true"></canvas><div class="r1"><span id="reg">Registration</span><span id="midi">MIDI: checking…</span></div><div class="r2" id="now" aria-live="polite">Draw some stops and play</div></div>
+      <div class="lcd"><canvas id="scope" aria-hidden="true"></canvas><div class="r1"><span id="reg">Registration</span><span id="midi">MIDI: checking…</span></div><div class="r2" id="now"></div></div>
     </div>
     <div class="mfp" id="mfp">
       <select class="btn sm mf-song" id="songsel" aria-label="Song library"><option value="">Song library, 134 pieces</option></select>
@@ -523,11 +524,7 @@ select.btn{appearance:none;padding-right:30px;background:var(--ivory) url("data:
     <div class="foot"><span id="cfoot"></span><span>Keys: <b id="tgtname"></b> · octave <b id="octn">C4</b></span></div>
   </div>
 <style>
-.console.tabdesk{border-radius:6px 6px 10px 10px;padding:0 clamp(8px,1.6vw,20px) clamp(10px,1.6vw,20px);background:repeating-linear-gradient(90deg,rgba(120,80,30,.07) 0 2px,transparent 2px 9px,rgba(255,255,255,.06) 9px 10px,transparent 10px 17px),linear-gradient(180deg,var(--w1),var(--w2) 40%,var(--w3));box-shadow:0 30px 60px -30px rgba(60,40,15,.45),inset 0 1px 0 rgba(255,255,255,.5)}
-.console.tabdesk .rack{display:none}
-.desk{width:min(46%,420px);margin:0 auto;position:relative;top:-1px;padding-top:14px}
-.desk .sheet{height:clamp(70px,9vw,120px);background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(240,240,238,.85));border:1px solid rgba(0,0,0,.08);border-radius:2px 2px 0 0;box-shadow:0 6px 14px rgba(60,40,15,.15)}
-.desk .ledge{height:12px;margin:0 -10px;border-radius:2px;background:linear-gradient(var(--w1),var(--w3));box-shadow:0 3px 5px rgba(60,40,15,.3)}
+.console.tabdesk{border-radius:12px;padding:clamp(10px,1.6vw,20px);background:repeating-linear-gradient(90deg,rgba(120,80,30,.07) 0 2px,transparent 2px 9px,rgba(255,255,255,.06) 9px 10px,transparent 10px 17px),linear-gradient(180deg,var(--w1),var(--w2) 40%,var(--w3));box-shadow:0 30px 60px -30px rgba(60,40,15,.45),inset 0 1px 0 rgba(255,255,255,.5)}
 .board{margin:14px -2px 12px;padding:14px 12px 16px;border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.06));box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.08),0 4px 0 var(--w3);display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:14px 16px}
 .tg{display:flex;flex-direction:column;align-items:center;gap:6px}
 .tg .gl{background:#1d1a16;color:#f2ece2;font:600 13px "Barlow Condensed",sans-serif;padding:1px 10px;border-radius:2px;letter-spacing:.02em}
@@ -538,8 +535,6 @@ select.btn{appearance:none;padding-right:30px;background:var(--ivory) url("data:
 .rk[aria-pressed=true]{transform:perspective(220px) rotateX(9deg);background:linear-gradient(180deg,#cfc9bd,#ecE8e0 35%,#ffffff);box-shadow:inset 0 3px 0 var(--lit),0 1px 0 #a89f8f,0 1px 2px rgba(60,40,15,.3)}
 .rk:focus-visible{outline:3px solid var(--lit);outline-offset:2px}
 .spk{width:clamp(40px,4vw,56px);aspect-ratio:1;align-self:center;border-radius:2px;background:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1.5px) 0 0/4px 4px,#16130f;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
-.board .lcd{min-height:76px;width:clamp(150px,16vw,220px);align-self:center;flex:none;border-radius:4px;box-shadow:inset 0 0 0 3px #111,inset 0 3px 10px rgba(0,0,0,.7);background:#16261c;color:#b6f5c0}
-.board .lcd #midi{display:none}.board .lcd .r1{font-size:13px;top:6px;left:10px;right:10px}.board .lcd .r2{font-size:18px;left:10px;right:10px;bottom:6px}
 .keydesk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
 .cheek{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border-radius:4px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 .cheek .rks{flex-wrap:wrap;justify-content:center;max-width:180px}
@@ -606,7 +601,7 @@ const DB=()=>DBF.map((f,i)=>S(f+'′',f,'tw',{db:1,lv:0,col:DBC[i]}));
 
 // ---------- consoles ----------
 const CON=[
-{id:'haarlem',cat:'church',name:'Aurelia',style:'Johannus',desc:'Dutch church organ · two manuals, tilting tablets, 30 pedals',kind:'tab',layout:'rail',
+{id:'haarlem',cat:'church',name:'Amber Light',style:'Johannus',desc:'Dutch church organ · two manuals, tilting tablets, 30 pedals',kind:'tab',layout:'rail',
  th:{room:'#ece6dc',ink:'#2a1f14',mute:'#6d5c48',pink:'#3a2614',w1:'#dcbf93',w2:'#cfae7e',w3:'#b48d5c',lit:'#e8762c',plate:'#1d1a16'},
  man:['SW','GT'],lab:{SW:'II Swell',GT:'I Great',PD:'Pedal'},enc:['SW'],trem:['SW'],ped:30,rev:[3.6,.45],
  groups:[['Pedal','PD',0,6],['Great','GT',0,5],['Great','GT',5,10],['Swell','SW',0,5],['Swell','SW',5,10]],
@@ -637,7 +632,7 @@ const CON=[
   LO:[S('Pipe Organ','','pr',{r:[['8','pr',1],['4','pr',.6]]}),S('Jazz Organ','','tw',{r:[['16','tw',.7],['8','tw',1],['4','tw',.6]]}),S('Strings','','st',{r:[['8','st',1,-6],['8','st',.8,7]],vib:1,a:.25}),S('Choir','','vh',{r:[['8','vh',1,-5],['8','vh',.7,6]],vib:1,a:.3}),S('Flute','','hf',{r:[['8','hf',1]],vib:1}),S('Horn','','ob',{r:[['8','ob',1]],a:.05})],
   PD:[S('Organ Bass','','pr',{r:[['16','pr',1],['8','pr',.6]]}),S('String Bass','','st',{r:[['16','st',.7],['8','st',.4]]}),S('Tuba','','rd',{r:[['16','rd',.8]]}),S('Jazz Bass','','tw',{r:[['16','tw',1],['8','tw',.5]]})]},cp:[],
  pre:[{n:'Hymn',s:['UP Pipe Organ','LO Strings','PD Organ Bass']},{n:'Gospel',s:['UP Jazz Organ','LO Jazz Organ','PD Jazz Bass']},{n:'Theatre',s:['UP Theatre Organ','UP Flute','LO Strings','PD Organ Bass']},{n:'Choir & strings',s:['UP Choir','UP Strings','LO Strings','PD String Bass']},{n:'Fanfare',s:['UP Brass','LO Pipe Organ','PD Tuba']}]},
-{id:'bergamo',cat:'church',name:'Serafina',style:'Viscount',desc:'Italian classical organ · switchable baroque, romantic and symphonic voicing',kind:'tab',
+{id:'bergamo',cat:'church',name:'Campanile',style:'Viscount',desc:'Italian classical organ · switchable baroque, romantic and symphonic voicing',kind:'tab',
  th:{room:'#1a120e',w1:'#9b5a3a',w2:'#7a3f24',w3:'#552a15',lit:'#fff0bf',plate:'#2a160c'},
  man:['SW','GT'],lab:{SW:'II Positivo',GT:'I Grand’Organo',PD:'Pedale'},enc:['SW'],trem:['SW'],ped:32,rev:[3,.4],
  styles:[{n:'Baroque',map:{dia:'pr2',pr:'pr2'},chiff:1},{n:'Romantic',map:{pr:'dia',pr2:'dia'},chiff:0},{n:'Symphonic',map:{},chiff:0}],
@@ -651,7 +646,7 @@ const CON=[
   {n:'Celeste',s:['SW Viola 8','SW Voce celeste 8','PD Bordone 8'],tr:['SW']},
   {n:'Cromorno',s:['SW Cromorno 8','SW Bordone 8','SW Flauto 4','GT Flauto a camino 8','PD Subbasso 16']},
   {n:'Tutti',all:1}]},
-{id:'kyoto',cat:'church',name:'Sakura',style:'Roland',desc:'Compact classic organ · two manuals, stop tabs, 32 pedals',kind:'tab',
+{id:'kyoto',cat:'church',name:'Cherry Blossom',style:'Roland',desc:'Compact classic organ · two manuals, stop tabs, 32 pedals',kind:'tab',
  th:{room:'#141110',w1:'#4a2b25',w2:'#33201b',w3:'#1f1310',lit:'#7fe0d0',plate:'#120c0a'},
  man:['SW','GT'],lab:{SW:'II Swell',GT:'I Great',PD:'Pedal'},enc:['SW'],trem:['SW'],ped:32,rev:[2.8,.35],chiff:.5,
  div:{PD:[S('Principal','16','pr',{v:.7}),S('Subbass','16','bd'),S('Octave','8','pr'),S('Choral Bass','4','pr',{v:.7}),S('Posaune','16','rd')],
@@ -664,7 +659,7 @@ const CON=[
   {n:'Strings',s:['SW Salicional 8','SW Vox Celeste 8','PD Subbass 16'],tr:['SW']},
   {n:'Oboe solo',s:['SW Oboe 8','SW Gedackt 8','GT Rohrflöte 8','PD Subbass 16'],tr:['SW']},
   {n:'Tutti',all:1}]},
-{id:'keystone',cat:'church',name:'Evangeline',style:'Allen',desc:'American symphonic organ · three manuals, 32′ pedal stops',kind:'knob',
+{id:'keystone',cat:'church',name:'Evensong',style:'Allen',desc:'American symphonic organ · three manuals, 32′ pedal stops',kind:'knob',
  th:{room:'#130f0c',w1:'#5e3d27',w2:'#44291a',w3:'#2a180d',lit:'#f0c96d',plate:'#1a100a'},
  man:['SW','GT','CH'],lab:{SW:'III Swell',GT:'II Great',CH:'I Choir',PD:'Pedal'},enc:['SW','CH'],trem:['SW','CH'],ped:32,rev:[4,.42],
  div:{PD:[S('Contra Bourdon','32','bd',{v:.6}),S('Principal','16','pr'),S('Bourdon','16','bd'),S('Lieblich Gedackt','16','bd',{v:.5}),S('Octave','8','pr',{v:.8}),S('Bass Flute','8','fl'),S('Choral Bass','4','pr',{v:.6}),S('Mixture','IV','pr',{r:['2⅔','2','1⅓','1'],v:.45}),S('Bombarde','16','rd'),S('Trompette','8','rd',{v:.8})],
@@ -712,7 +707,7 @@ const CON=[
   GT:[S('Bordun','16','bd',{v:.7}),S('Principal','8','pr'),S('Rohrflöte','8','bd'),S('Gambe','8','st',{v:.7}),S('Oktave','4','pr'),S('Quinte','2⅔','pr',{v:.6}),S('Blockflöte','2','fl',{v:.7}),S('Mixtur','IV','pr',{r:['2','1⅓','1','⅔'],v:.45}),S('Trompete','8','rd')],
   SW:[S('Gedackt','8','bd'),S('Salicional','8','st',{v:.7}),S('Vox coelestis','8','st',{c:6,v:.7}),S('Prinzipal','4','pr',{v:.8}),S('Querflöte','4','hf'),S('Nasat','2⅔','fl',{v:.6}),S('Waldflöte','2','fl',{v:.7}),S('Terz','1⅗','fl',{v:.5}),S('Oboe','8','ob'),S('Krummhorn','8','cl')]},
  cp:[['II/I','SW','GT'],['I/P','GT','PD'],['II/P','SW','PD']]},
-{id:'delft',cat:'church',name:'Bluebell',style:'Content',desc:'Dutch church organ · three manuals, white console, stop tabs',kind:'tab',
+{id:'delft',cat:'church',name:'Bluebird',style:'Content',desc:'Dutch church organ · three manuals, white console, stop tabs',kind:'tab',
  th:{room:'#e9e6e1',ink:'#1f1d1a',mute:'#605a52',pink:'#24211d',w1:'#fbf9f6',w2:'#ece8e2',w3:'#d3cdc3',lit:'#2f7de1',plate:'#1d1f24'},
  man:['SW','GT','CH'],lab:{SW:'III Zwelwerk',GT:'II Hoofdwerk',CH:'I Positief',PD:'Pedaal'},enc:['SW'],trem:['SW','CH'],ped:32,rev:[3.4,.42],chiff:.6,
  div:{PD:[S('Subbas','16','bd'),S('Prestantbas','16','pr',{v:.7}),S('Octaaf','8','pr',{v:.8}),S('Gedekt','8','bd',{v:.8}),S('Octaaf','4','pr',{v:.6}),S('Fagot','16','rd',{v:.8})],
@@ -720,7 +715,7 @@ const CON=[
   SW:[S('Holpijp','8','bd'),S('Salicionaal','8','st',{v:.7}),S('Unda maris','8','st',{c:5,v:.6}),S('Fluit','4','hf'),S('Nasard','2⅔','fl',{v:.6}),S('Flageolet','2','fl',{v:.7}),S('Tertiaan','II','fl',{r:['1⅗','1⅓'],v:.5}),S('Hobo','8','ob')],
   CH:[S('Gedekt','8','bd'),S('Prestant','4','pr',{v:.8}),S('Roerfluit','4','fl'),S('Octaaf','2','pr',{v:.6}),S('Sesquialter','II','fl',{r:['2⅔','1⅗'],v:.6}),S('Scherp','III','pr',{r:['1','⅔','½'],v:.4}),S('Kromhoorn','8','cl')]},
  cp:[['III-II','SW','GT'],['I-II','CH','GT'],['II-P','GT','PD'],['III-P','SW','PD']]},
-{id:'pennine',cat:'church',name:'Rosamund',style:'Makin',desc:'English parish organ · three manuals, Swell, Great and Choir',kind:'knob',
+{id:'pennine',cat:'church',name:'Rosewood',style:'Makin',desc:'English parish organ · three manuals, Swell, Great and Choir',kind:'knob',
  th:{room:'#14110d',w1:'#6a4a2b',w2:'#4e351c',w3:'#2f1f10',lit:'#f6d98f',plate:'#1a120a'},
  man:['SW','GT','CH'],lab:{SW:'III Swell',GT:'II Great',CH:'I Choir',PD:'Pedal'},enc:['SW','CH'],trem:['SW','CH'],ped:32,rev:[3.4,.4],
  div:{PD:[S('Open Wood','16','dia',{v:.9}),S('Bourdon','16','bd'),S('Principal','8','pr',{v:.8}),S('Bass Flute','8','fl',{v:.8}),S('Fifteenth','4','pr',{v:.6}),S('Trombone','16','rd')],
@@ -736,14 +731,14 @@ const CON=[
   SW:[S('Bourdon','16','bd',{v:.6}),S('Open Diapason','8','pr',{v:.8}),S('Rohr Flute','8','bd'),S('Viole d’Orchestre','8','st'),S('Voix Celestes','8','st',{c:7}),S('Principal','4','pr',{v:.8}),S('Fifteenth','2','pr',{v:.6}),S('Mixture','III','pr',{r:['2','1⅓','1'],v:.42}),S('Contra Fagotto','16','ob',{v:.6}),S('Cornopean','8','rd'),S('Oboe','8','ob'),S('Vox Humana','8','vh',{vib:1,v:.6})],
   SO:[S('Viole','8','st',{v:.7}),S('Viole Celeste','8','st',{c:6,v:.7}),S('Harmonic Flute','8','hf'),S('Concert Flute','4','fl',{v:.8}),S('Clarinet','8','cl'),S('Orchestral Oboe','8','ob'),S('Tuba','8','rd',{v:1.2}),S('Tuba Mirabilis','8','rd',{v:1.6})]},
  cp:[['Sw–Gt','SW','GT'],['So–Gt','SO','GT'],['Gt–Ped','GT','PD'],['Sw–Ped','SW','PD'],['So–Ped','SO','PD']]},
-{id:'utrecht',cat:'church',name:'Marigold',style:'Eminent',desc:'Dutch church organ · two manuals, stop tabs, walnut',kind:'tab',
+{id:'utrecht',cat:'church',name:'Golden Meadow',style:'Eminent',desc:'Dutch church organ · two manuals, stop tabs, walnut',kind:'tab',
  th:{room:'#15110e',w1:'#8a5d3b',w2:'#6c4529',w3:'#472b17',lit:'#ffe08a',plate:'#20140b'},
  man:['SW','GT'],lab:{SW:'II Zwelwerk',GT:'I Hoofdwerk',PD:'Pedaal'},enc:['SW'],trem:['SW'],ped:30,rev:[3.4,.42],
  div:{PD:[S('Subbas','16','bd'),S('Octaaf','8','pr',{v:.8}),S('Gedekt','8','bd',{v:.7}),S('Koraalbas','4','pr',{v:.6}),S('Bazuin','16','rd')],
   GT:[S('Bourdon','16','bd',{v:.6}),S('Prestant','8','dia'),S('Holpijp','8','bd'),S('Octaaf','4','pr'),S('Fluit','4','fl'),S('Octaaf','2','pr',{v:.7}),S('Cornet','III','fl',{r:['2⅔','2','1⅗'],v:.6}),S('Mixtuur','III','pr',{r:['1⅓','1','⅔'],v:.45}),S('Trompet','8','rd')],
   SW:[S('Holpijp','8','bd'),S('Viola','8','st',{v:.7}),S('Celeste','8','st',{c:6,v:.7}),S('Prestant','4','pr',{v:.8}),S('Fluit','4','hf'),S('Nasard','2⅔','fl',{v:.6}),S('Woudfluit','2','fl',{v:.7}),S('Hobo','8','ob'),S('Vox humana','8','vh',{vib:1,v:.6})]},
  cp:[['Sw/Gt','SW','GT'],['Gt/Ped','GT','PD'],['Sw/Ped','SW','PD']]},
-{id:'venezia',cat:'church',name:'La Serenissima',style:'Galanti',desc:'Italian liturgical organ · ripieno ranks and stop tabs',kind:'tab',
+{id:'venezia',cat:'church',name:'Grand Canal',style:'Galanti',desc:'Italian liturgical organ · ripieno ranks and stop tabs',kind:'tab',
  th:{room:'#170f0d',w1:'#6e2f22',w2:'#521f15',w3:'#33120b',lit:'#ffd9a0',plate:'#1f0c07'},
  man:['SW','GT'],lab:{SW:'II Espressivo',GT:'I Grand’Organo',PD:'Pedale'},enc:['SW'],trem:['SW'],ped:30,rev:[3.2,.42],chiff:.5,
  div:{PD:[S('Contrabbasso','16','pr',{v:.7}),S('Bordone','16','bd'),S('Ottava','8','pr',{v:.8}),S('Flauto','8','fl',{v:.7}),S('Trombone','16','rd')],
@@ -789,7 +784,7 @@ const CON=[
   SW:[S('Lieblich Bordun','16','bd',{v:.6}),S('Open Diapason','8','pr',{v:.8}),S('Lieblich Gedact','8','bd'),S('Salicional','8','st',{v:.7}),S('Vox Angelica','8','st',{c:6,v:.6}),S('Gemshorn','4','pr',{v:.6}),S('Flageolet','2','fl',{v:.6}),S('Mixture','III','pr',{r:['2','1⅓','1'],v:.42}),S('Contra Posaune','16','rd',{v:.6}),S('Cornopean','8','rd'),S('Oboe','8','ob'),S('Vox Humana','8','vh',{vib:1,v:.6})],
   CH:[S('Lieblich Gedact','8','bd'),S('Dulciana','8','st',{v:.4}),S('Flute','4','fl'),S('Nazard','2⅔','fl',{v:.55}),S('Piccolo','2','fl',{v:.6}),S('Clarinet','8','cl'),S('Tuba','8','rd',{v:1.5})]},
  cp:[['Sw–Gt','SW','GT'],['Ch–Gt','CH','GT'],['Sw–Ch','SW','CH'],['Gt–Ped','GT','PD'],['Sw–Ped','SW','PD'],['Ch–Ped','CH','PD']]},
-{id:'boston',cat:'pipe',name:'Celestine',style:'Skinner',desc:'American symphonic pipe organ · orchestral reeds and celestes',kind:'knob',
+{id:'boston',cat:'pipe',name:'Celestial',style:'Skinner',desc:'American symphonic pipe organ · orchestral reeds and celestes',kind:'knob',
  th:{room:'#12100e',w1:'#55381f',w2:'#3d2613',w3:'#24160a',lit:'#ffe2a6',plate:'#170e06'},
  man:['SW','GT','CH'],lab:{SW:'III Swell',GT:'II Great',CH:'I Choir',PD:'Pedal'},enc:['SW','CH'],trem:['SW','CH'],ped:32,rev:[4.5,.48],wind:1,
  div:{PD:[S('Diapason','16','dia'),S('Bourdon','16','bd'),S('Echo Lieblich','16','bd',{v:.4}),S('Octave','8','pr',{v:.7}),S('Gedeckt','8','bd',{v:.6}),S('Still Gedeckt','8','bd',{v:.4}),S('Trombone','16','rd')],
@@ -945,23 +940,22 @@ function choose(i){
   for(const b of $('picker').querySelectorAll('.pick'))b.setAttribute('aria-pressed',+b.dataset.i===i);
   const r=document.documentElement.style;for(const[k,v]of Object.entries({ink:'#efe6d8',mute:'#ad9f8c',pink:'#efe6d8'}))r.setProperty('--'+k,v);for(const k in c.th)r.setProperty('--'+k,c.th[k]);r.setProperty('--ivory',c.electone?'#e9edf3':'#f8f1e0');
   $('cname').textContent=$('bpn').textContent=c.name;$('bsty').textContent='Style of '+c.style;$('cdesc').textContent=c.desc;$('cfoot').textContent='In the style of '+c.style;$('console').classList.toggle('theatre',!!c.theatre);
-  $('facade').innerHTML=c.pipes?facade():c.layout==='rail'?'<div class="desk" aria-hidden="true"><div class="sheet"></div><div class="ledge"></div></div>':'';$('console').classList.toggle('tabdesk',c.layout==='rail');
+  $('facade').innerHTML=c.pipes?facade():'';$('console').classList.toggle('tabdesk',c.layout==='rail');
   for(const d in c.div)held[d]=held[d]||new Set();for(const d in held)if(!c.div[d])delete held[d];
   st.cp.clear();st.tr.clear();st.expr={};st.style=0;st.target=c.man.includes('GT')?'GT':c.man[c.man.length-1];
   for(const d in c.div)for(const s of c.div[d]){s.on=false;if(s.db)s.lv=0}
   if(ctx)buildGraph();
   applyPreset(c.hammond?0:c.electone?0:0,true);
   renderAll()}
-function renderAll(){renderStops();renderRail();renderManuals();renderPistons();renderShoes();renderPedals();$('tgtname').textContent=cons().lab[st.target]}
+function renderAll(){renderStops();renderRail();renderManuals();renderPistons();renderShoes();renderPedals();$('tgtname').textContent=cons().lab[st.target];show()}
 
 // ---------- stops ----------
 function renderStops(){
-  const c=cons();const el=$('stops');const lcd=document.querySelector('.lcd');document.querySelector('.rack').appendChild(lcd);
+  const c=cons();const el=$('stops');
   if(c.layout==='rail'){
     const grp=g=>`<div class="tg"><span class="gl">${g[0]}</span><div class="rks">${c.div[g[1]].slice(g[2],g[3]).map((s,j)=>rkHTML(g[1],g[2]+j)).join('')}${g===c.groups[c.groups.length-1]?c.trem.map(d=>`<button class="rk cpl" data-trem="${d}" aria-pressed="${st.tr.has(d)}">Tremulant<small>${c.lab[d].replace(/^[IVX]+ /,'')}</small></button>`).join(''):''}</div></div>`;
     const it=c.groups.map(grp);const cpG=`<div class="tg"><span class="gl">Couplers</span><div class="rks">${c.cp.map(([l])=>`<button class="rk cpl" data-cp="${esc(l)}" aria-pressed="${st.cp.has(l)}">${esc(l)}<small>coupler</small></button>`).join('')}</div></div>`;
-    el.innerHTML=`<div class="board">${it[0]}<div class="spk"></div>${it[1]}${it[2]}<div id="lcdslot"></div>${it[3]}${it[4]}<div class="spk"></div>${cpG}</div>`;
-    el.querySelector('#lcdslot').replaceWith(lcd);return}
+    el.innerHTML=`<div class="board">${it[0]}<div class="spk"></div>${it[1]}${it[2]}${it[3]}${it[4]}<div class="spk"></div>${cpG}</div>`;return}
   if(c.kind==='drawbar'){
     el.innerHTML=['UP','LO','PD'].map(d=>`<div class="div"><div class="dh">${c.lab[d]}<span class="dsum" id="dbs-${d}">${c.div[d].map(s=>s.lv).join('')}</span></div><div class="dbars">${c.div[d].map((s,i)=>`<div class="dbw"><div class="bar" tabindex="0" role="slider" aria-label="${c.lab[d]} ${s.n}" aria-valuemin="0" aria-valuemax="8" aria-valuenow="${s.lv}" data-d="${d}" data-i="${i}"><div class="rod" style="height:${s.lv*18}px"></div><div class="hd h${s.col}" style="top:${s.lv*18}px">${s.lv}</div></div><span>${s.n}</span></div>`).join('')}</div></div>`).join('');
     return}
@@ -1088,9 +1082,9 @@ function renderPedals(){const c=cons();const lo=PL,hi=PL+c.ped-1;const el=$('ped
   el.innerHTML=h;for(const b of el.children)els['PD:'+b.dataset.n]=b}
 function light(d,n,on){const k=d+':'+n;if(on)lit[k]=1;else delete lit[k];const e=els[k];if(e&&e.isConnected)e.classList.toggle('on',on);show()}
 const nowEl=$('now');
-function show(){const by={};for(const k in lit){const[d,n]=k.split(':');(by[d]=by[d]||[]).push(+n)}const c=cons();
-  const parts=Object.keys(by).map(d=>by[d].sort((a,b)=>a-b).map(nm).join(' ')+(c.man.length>1||d==='PD'?' ('+(c.lab[d]||d).replace(/^[IVX]+ /,'')+')':''));
-  nowEl.textContent=(typeof ohHold!=='undefined'&&ohHold?'Hold  ·  ':'')+(parts.length?parts.join('  ·  '):'Draw some stops and play')}
+const slots=()=>{const c=cons(),by={};for(const k in lit){const[d,n]=k.split(':');(by[d]=by[d]||[]).push(+n)}return[...c.man,'PD'].filter(d=>c.div[d]).map(d=>[(c.lab[d]||d).replace(/^[IVX]+ /,''),(by[d]||[]).sort((a,b)=>a-b).map(nm).join(' ')])};
+function show(){const S=slots();let key='k'+ci;if(!S.some(q=>q[1])&&!show.played){if(nowEl.dataset.k!=='hint'){nowEl.dataset.k='hint';nowEl.innerHTML='<p class="hint"><i>&nbsp;</i><b>Draw some stops and play</b></p>'}return}show.played=1;if(nowEl.dataset.k!==key){nowEl.dataset.k=key;nowEl.innerHTML=S.map(q=>'<p><i>'+esc(q[0])+'</i><b>\u00a0</b></p>').join('')}
+  S.forEach((q,i)=>{const b=nowEl.children[i].lastChild;const v=q[1]||'\u00a0';if(b.textContent!==v)b.textContent=v});nowEl.parentNode.toggleAttribute('data-hold',typeof ohHold!=='undefined'&&!!ohHold)}
 function press(d,n){const c=cons();if(!c.div[d])return;audio();held[d]=held[d]||new Set();if(held[d].has(n))return;
   if(c.hammond&&d!=='PD'){
     if(st.click){const t=ctx.currentTime;const b=ctx.createBufferSource();b.buffer=noise;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=1800;const g=ctx.createGain();g.gain.setValueAtTime(.05,t);g.gain.setTargetAtTime(0,t,.004);b.connect(hp);hp.connect(g);g.connect(G.div[d].inp);b.start(t,Math.random()*.3);b.stop(t+.04)}
@@ -1233,13 +1227,13 @@ const AC=window.AudioContext||window.webkitAudioContext;if(!window.MediaRecorder
 const canVideo=!!cvs.captureStream;
 const SHAPE={tall:{w:1080,h:1920,top:176,bot:214,pad:14,lw:[560,1500,20]},wide:{w:1920,h:1080,top:0,bot:0,pad:12,lw:[1040,2800,40]}};
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),wait=ms=>new Promise(r=>setTimeout(r,ms));
-let shape=store.get('organ.rec','tall'),P=null,fr=null,css='',mr=null,ch=[],dest=null,t0=0,url='',blob=null,name='',piece='',raw=null,view='',stamp='',job=null,busy=null,again=0,live=0,lastT=0,wave=new Float32Array(2048),dirty=0;
+let shape=store.get('organ.rec','tall'),P=null,fr=null,css='',mr=null,ch=[],dest=null,t0=0,url='',blob=null,name='',piece='',raw=null,view='',shot=null,stamp='',job=null,busy=null,again=0,live=0,lastT=0,wave=new Float32Array(2048),dirty=0;
 if(!canVideo)shape='sound';
 
 const RCSS=`*{transition:none!important;animation:none!important}html,body.rvb{margin:0;background:none!important;overflow:hidden}
 .rv{display:grid;align-content:center;min-height:var(--H,0);padding:var(--pad)}.rv .console{padding:18px 20px 20px;box-shadow:0 0 0 1px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
-.rv .facade{margin:0 0 10px}.rv .desk{display:none}.rv .stops{margin:0 0 12px;grid-template-columns:repeat(var(--nc,2),minmax(0,1fr))}.rv .dbars{justify-content:center}.rv .rvq{display:inline-flex;align-items:center;gap:8px}.rv .grp{flex-wrap:nowrap}.rv .rail{gap:8px 16px}.rv .knobs{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
-.rv .lcd{min-height:0;height:var(--lh,92px);margin-bottom:12px}.rv .board{margin-top:0}.rv .board .lcd{height:78px;margin:0}
+.rv .facade{margin:0 0 10px}.rv .stops{margin:0 0 12px;grid-template-columns:repeat(var(--nc,2),minmax(0,1fr))}.rv .dbars{justify-content:center}.rv .rvq{display:inline-flex;align-items:center;gap:8px}.rv .grp{flex-wrap:nowrap}.rv .rail{gap:8px 16px}.rv .knobs{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+.rv .lcd{min-height:0;height:var(--lh,92px);margin-bottom:12px}.rv .board{margin-top:0}
 .rv .rvg{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;margin:0 0 12px}.rv .rail,.rv .pistons{margin:0;justify-content:center}.rv .pnames{display:none}
 .rv .manuals{margin:0 0 4px}.rv .kb{height:var(--kh,90px)}.rv .ped{height:var(--ph,150px)}.rv .pedframe,.rv .toerail{width:min(100%,var(--pw,1040px))}
 .rv .w.on{background:linear-gradient(180deg,color-mix(in srgb,var(--lit) 72%,#000),var(--lit) 42%,color-mix(in srgb,var(--lit) 82%,#fff));box-shadow:inset 0 8px 12px rgba(0,0,0,.35)}.rv .b.on{background:linear-gradient(180deg,#120e0c,color-mix(in srgb,var(--lit) 70%,#120e0c))}.rv .pn.on{background:linear-gradient(180deg,color-mix(in srgb,var(--lit) 55%,#8a5f30),color-mix(in srgb,var(--lit) 80%,#f3e1bd))}.rv .key small i{display:none}.rv .bplate{margin:12px auto 8px}.rv .bpow{margin:0 auto 6px}.rv .pedwrap{margin-top:0}
@@ -1268,7 +1262,7 @@ function halves(s){const a=[...s.children],w=a.map(e=>e.querySelectorAll('button
 function compose(doc,side){const c=cons(),root=doc.createElement('div');root.className='rv '+(side?'rv-side':'rv-top');const k=doc.createElement('div');k.className=$('console').className;root.append(k);
   const mk=(cl,h)=>{const e=doc.createElement('div');e.className=cl;if(h)e.innerHTML=h;return e},{s,rg}=regParts(),mid=side?mk('mid'):k;
   if($('facade').innerHTML)mid.append(...strip($('facade').innerHTML).content.childNodes);
-  const rail=c.layout==='rail';if(!rail)mid.append(mk('lcd rvl'));
+  const rail=c.layout==='rail';mid.append(mk('lcd rvl'));
   const sa=mk('stops sa'),sb=mk('stops sb');if(side){const[u,v]=halves(s);sa.append(...u);sb.append(...v);k.append(sa,mid,sb)}else{sa.append(...s.childNodes);k.append(sa)}
   if(!side)k.append(rg);
   const man=m=>`<div class="man"><div class="ml">${c.lab[m]}</div><div class="kb">${keysHTML(m)}</div></div>`;
@@ -1293,7 +1287,8 @@ async function photo(S,F,down){const keys=F.root.querySelectorAll('[data-k]');ke
   const body=fr.contentDocument.body,vars=document.documentElement.style.cssText,xml=new XMLSerializer().serializeToString(body);keys.forEach(e=>e.classList.remove('on'));
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${F.lw}" height="${F.lh}" style="${esc(vars)}"><style><![CDATA[${await styles()}]]></style><foreignObject x="0" y="0" width="${F.lw}" height="${F.lh}">${xml}</foreignObject></svg>`;
   const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();if(!photo.warm){photo.warm=1;await wait(160)}
-  const c=document.createElement('canvas');c.width=S.w;c.height=S.h-S.top-S.bot;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c}
+  const c=document.createElement('canvas');c.width=S.w;c.height=S.h-S.top-S.bot;c.getContext('2d').drawImage(im,0,0,c.width,c.height);if(!photo.ok){const q=document.createElement('canvas');q.width=q.height=1;const g=q.getContext('2d');g.drawImage(c,0,0);g.getImageData(0,0,1,1);photo.ok=1}/* throws here, and not in the middle of a recording, if the browser does not allow it */
+  return window.createImageBitmap?createImageBitmap(c):c}
 
 async function build(){const want=shape,wci=ci,S=SHAPE[want];if(!S)return;
   if(!fr){fr=document.createElement('iframe');fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;fr.style.cssText='position:fixed;left:-9999px;top:0;border:0;visibility:hidden;pointer-events:none';document.body.append(fr);const d=fr.contentDocument;d.open();d.write('<!DOCTYPE html><html><head><style></style></head><body class="rvb"></body></html>');d.close();d.querySelector('style').textContent=await styles();try{await d.fonts.ready}catch(e){}}
@@ -1302,7 +1297,6 @@ async function build(){const want=shape,wci=ci,S=SHAPE[want];if(!S)return;
   const k=S.w/F.lw,K={};for(const e of F.root.querySelectorAll('[data-k]'))K[e.dataset.k]={p:corners(e).map(([a,q])=>[a*k,q*k]),b:e.classList.contains('b')||e.classList.contains('ps')};
   const L=[...F.root.querySelectorAll('.rvl')].map(e=>{const r=e.getBoundingClientRect(),g=getComputedStyle($('now').parentNode);return{x:r.left*k,y:r.top*k,w:r.width*k,h:r.height*k,k,c:g.color}})[0];
   const up=await photo(S,F),dn=await photo(S,F,1),th=getComputedStyle(document.documentElement),v=n=>th.getPropertyValue('--'+n).trim();
-  up.getContext('2d').getImageData(0,0,1,1);/* throws here, and not in the middle of a recording, if the browser does not allow it */
   if(cvs.width!==S.w||cvs.height!==S.h){cvs.width=S.w;cvs.height=S.h}
   P={S,F,K,L,up,dn,ci:wci,shape:want,name:cons().name,room:v('room'),lit:v('lit'),ink:v('ink'),mute:v('mute'),w3:v('w3')};const g=x.createRadialGradient(S.w/2,S.h*.3,0,S.w/2,S.h*.45,S.h*.75);g.addColorStop(0,P.w3);g.addColorStop(1,P.room);P.bg=g}
 
@@ -1320,11 +1314,11 @@ function paint(){if(!P)return;const{S,K,L}=P;x.fillStyle=P.bg;x.fillRect(0,0,S.w
   const on=Object.keys(lit).filter(k=>K[k]),wh=on.filter(k=>!K[k].b),bl=new Set(on.filter(k=>K[k].b));for(const k of wh)cut(P.dn,K[k]);
   for(const k of wh){const[d,n]=k.split(':');for(const m of[+n-1,+n+1]){const q=K[d+':'+m];if(q&&q.b&&!bl.has(d+':'+m))cut(P.up,q)}}for(const k of bl)cut(P.dn,K[k]);
   const song=MF.playing&&MF.title?MF.title:'',reg=$('reg').textContent;
-  if(L){const y=L.y+S.top,z=Math.min(L.h*.17,15*L.k),m=12*L.k;if(an){an.getFloatTimeDomainData(wave);let s0=0;for(let i=1;i<1024;i++)if(wave[i-1]<0&&wave[i]>=0){s0=i;break}x.save();x.beginPath();x.rect(L.x,y,L.w,L.h);x.clip();x.strokeStyle=L.c;x.globalAlpha=.55;x.lineWidth=Math.max(2,1.6*L.k);x.beginPath();for(let i=0;i<450;i++){const X=L.x+i/449*L.w,Y=y+L.h*.45-Math.max(-1,Math.min(1,wave[s0+i*2]*2))*L.h*.22;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();x.restore()}
+  if(L){const y=L.y+S.top,z=Math.min(L.h*.17,15*L.k),m=12*L.k;if(an){an.getFloatTimeDomainData(wave);let s0=0;for(let i=1;i<1024;i++)if(wave[i-1]<0&&wave[i]>=0){s0=i;break}x.save();x.beginPath();x.rect(L.x,y,L.w,L.h);x.clip();x.strokeStyle=L.c;x.globalAlpha=.4;x.lineWidth=Math.max(2,1.6*L.k);x.beginPath();for(let i=0;i<450;i++){const X=L.x+i/449*L.w,Y=y+L.h*.45-Math.max(-1,Math.min(1,wave[s0+i*2]*2))*L.h*.22;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();x.restore()}
     const w=song&&L.w>420*L.k?text(song,L.x+L.w-m,y+m*.6+z,L.w*.5,`500 ${z}px "Space Grotesk",sans-serif`,L.c,'right'):0;text(reg,L.x+m,y+m*.6+z,L.w-3*m-w,`500 ${z}px "Space Grotesk",sans-serif`,L.c);
-    const now=on.length?nowEl.textContent.replace(/^Hold\s+·\s+/,''):'';if(now)text(now,L.x+m,y+L.h-m*.9,L.w-2*m,`400 ${L.h*.27}px Marcellus,serif`,L.c)}
+    const N=slots(),n=N.length;N.forEach((q,i)=>{const W=(L.w-2*m)/n,X=L.x+m+i*W;text(q[0],X,y+L.h*.5,W-m,`500 ${z*.86}px "Space Grotesk",sans-serif`,L.c);text(q[1],X,y+L.h-m*.9,W-m,`400 ${L.h*.25}px Marcellus,serif`,L.c)})}
   if(S.top){const c=S.w/2;let z=62;for(;z>34;z-=2){x.font='400 '+z+'px Marcellus,Georgia,serif';if(x.measureText(song||P.name).width<=S.w-110)break}text(song||P.name,c,S.top-84,S.w-100,'400 '+z+'px Marcellus,Georgia,serif',P.lit,'center');text(song?P.name+'  ·  '+reg:reg,c,S.top-34,S.w-160,'500 27px "Space Grotesk",sans-serif',P.mute,'center');text('ondelleorgan.useful-indeed.com',c,S.h-S.bot+52,S.w-160,'500 24px "Space Grotesk",sans-serif',P.mute,'center')}}
-function loop(t){if(!live)return;requestAnimationFrame(loop);if(t-lastT<31)return;lastT=t;paint()}
+function loop(t){if(!live)return;requestAnimationFrame(loop);if(t-lastT<31)return;lastT=t;paint();if(shot)shot()}
 function run(){if(!live){live=1;requestAnimationFrame(loop)}}
 
 /* ----- the window ----- */
@@ -1339,15 +1333,22 @@ if(!canVideo)for(const e of D.querySelectorAll('[data-shape=tall],[data-shape=wi
 $('rvagain').onclick=()=>{mode('set');preview()};
 b.addEventListener('click',()=>{if(mr)return stop();if(pip.dataset.on)return;open()});$('rvstop').onclick=()=>stop();
 function stop(){if(mr)try{mr.stop()}catch(e){}}
+const exact=window.OndelleVideo?OndelleVideo.supported():Promise.resolve(null);
 $('rvst').onclick=async()=>{const vid=shape!=='sound';try{audio()}catch(e){toast('Recording is not supported in this browser');return}
   pip.dataset.on='1';D.close();pip.hidden=false;pip.className='rvpip '+shape;if(vid){$('rvslot').append(cvs);run()}const n=$('rvn');
-  for(let i=3;i>0;i--){n.textContent=i;n.hidden=false;$('rvt').textContent='Starting in '+i;await wait(800)}n.hidden=true;start(vid)};
-function start(vid){const V=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4;codecs=avc1.640028,opus','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'],A=['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'],ok=t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t);let vs=null;
+  for(let i=3;i>0;i--){n.textContent=i;n.hidden=false;$('rvt').textContent='Starting in '+i;await wait(800)}n.hidden=true;const ok=vid&&await exact;if(ok){try{await startExact(ok);return}catch(e){console.warn('exact recorder',e)}}start(vid)};
+/* Chrome, Edge and Safari: every picture is stamped with the clock of the sound (video-file.js), so keys and notes stay together, also on a slow computer.
+   Other browsers use MediaRecorder below. */
+async function startExact(ok){const c=audio();piece='';{const q=cons();inst={name:q.name,style:q.style}}paint();
+  const v=await OndelleVideo.start({context:c,source:an,canvas:cvs,config:ok,onerror:()=>stop()});t0=Date.now();shot=v.frame;v.frame();
+  const r=mr={tm:0,stop(){if(r.done)return;r.done=1;shot=null;clearInterval(r.tm);lab.textContent='Saving';v.stop().then(q=>{ch=[q];done(q.type,true)},e=>{console.error(e);ch=[];done('video/mp4',true)})}};running(r)}
+function start(vid){const V=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4;codecs=avc1.640028,opus','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'],A=['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'],ok=t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t);let vs=null,rr=null;
   try{const c=audio();if(!dest){dest=c.createMediaStreamDestination();an.connect(dest)}const mt=(vid?V:A).find(ok),tr=[...dest.stream.getAudioTracks()];if(vid){paint();vs=cvs.captureStream(30);tr.unshift(...vs.getVideoTracks())}
     mr=new MediaRecorder(new MediaStream(tr),{...(mt?{mimeType:mt}:{}),...(vid?{videoBitsPerSecond:7e6}:{}),audioBitsPerSecond:192e3});
     ch=[];const r=mr;t0=Date.now();piece='';{const c=cons();inst={name:c.name,style:c.style}}r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};r.onerror=()=>stop();
-    r.onstop=()=>{clearInterval(tm);if(vs)vs.getTracks().forEach(t=>t.stop());done(r.mimeType||mt||'',vid)};r.start(1000)}catch(e){console.error(e);mr=null;closePip();toast('Recording is not supported in this browser');return}
-  b.setAttribute('aria-pressed','true');dl.hidden=true;const tick=()=>{if(!piece&&MF.playing&&MF.title)piece=MF.title;const s=fmt((Date.now()-t0)/1000);lab.textContent='Stop '+s;$('rvt').textContent=s};tick();const tm=setInterval(tick,500)}
+    r.onstop=()=>{clearInterval(r.tm);if(vs)vs.getTracks().forEach(t=>t.stop());done(r.mimeType||mt||'',vid)};r.start(1000);rr=r}catch(e){console.error(e);mr=null;closePip();toast('Recording is not supported in this browser');return}
+  running(rr)}
+function running(r){b.setAttribute('aria-pressed','true');dl.hidden=true;const tick=()=>{if(!piece&&MF.playing&&MF.title)piece=MF.title;const s=fmt((Date.now()-t0)/1000);lab.textContent='Stop '+s;$('rvt').textContent=s};tick();r.tm=setInterval(tick,500)}
 function closePip(){pip.hidden=true;delete pip.dataset.on;live=0}
 const ttl=()=>$('rvtt').value.trim(),by=()=>$('rvby').value.trim(),clean=t=>t.replace(/[\\/:*?"<>|#%]+/g,' ').replace(/\s+/g,' ').replace(/[. ]+$/,'').trim();let inst={};
 /* A song from the library brings its own title. Music played by hand has none, so the player can type one; left empty, it is "Performance on <organ>, <date>". */
@@ -1359,7 +1360,7 @@ $('rvdl').addEventListener('click',e=>{if(!job)return;e.preventDefault();job.the
 async function credits(b){if(!window.UICredit)return b;const sub='Played '+(by()?'by '+by()+' ':'')+'on '+inst.name+', style of '+inst.style,title=ttl()||inst.def;
   try{const cover=await UICredit.cover({logo:'data:image/svg+xml,'+encodeURIComponent(ICON.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('width="15" height="15"','width="300" height="300"')),name:'Ondelle Organ',title,sub,host:'ondelleorgan.useful-indeed.com',font:'Marcellus,Georgia,serif'});
   return await UICredit.apply(b,{title,artist:(by()?by()+', ':'')+'Ondelle Organ',album:'Ondelle Organ Hall',genre:'Organ',comment:sub+'. Made with Ondelle Organ Hall by useful, indeed. ondelleorgan.useful-indeed.com',cover})}catch(e){return b}}
-async function done(type,vid){mr=null;closePip();lab.textContent='Record';b.setAttribute('aria-pressed','false');const secs=(Date.now()-t0)/1000;if(!ch.length||secs<.8){toast('Recording too short, nothing saved');return}
+async function done(type,vid){mr=null;closePip();lab.textContent='Record';b.setAttribute('aria-pressed','false');const secs=ch[0]&&ch[0].seconds||(Date.now()-t0)/1000;if(!ch.length||secs<.8){toast('Recording too short, nothing saved');return}
   const mp4=/mp4/.test(type),ext=vid?(mp4?'mp4':'webm'):mp4?'m4a':/ogg/.test(type)?'ogg':'webm',d=new Date(),p=n=>String(n).padStart(2,'0');raw=new Blob(ch,{type:type.split(';')[0]||(vid?'video/webm':'audio/webm')});ch=[];
   stamp='ondelle-organ-'+(vid?(shape==='tall'?'reel-':'video-'):'')+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+'.'+ext;inst.def='Performance on '+inst.name+', '+d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});$('rvtt').value=piece;$('rvtt').placeholder=inst.def;$('rvby').value=store.get('organ.by','');if(view)URL.revokeObjectURL(view);view=URL.createObjectURL(raw);await repack();dl.hidden=false;$('rvres').innerHTML=vid?'<video id="rvv" controls playsinline></video>':'<audio id="rvv" controls></audio>';$('rvv').src=view;$('rvres').dataset.s=shape;
   $('rvinf').textContent=fmt(secs)+', '+Math.max(.1,blob.size/1e6).toFixed(1)+' MB, '+ext.toUpperCase()+(vid&&!mp4?'. Some apps accept only MP4: Chrome, Edge and Safari on a computer save MP4.':'');
@@ -1380,7 +1381,7 @@ function facade(){let s='';const W=1000,H=230,N=33;
 const cv=$('scope'),g=cv.getContext('2d');let W=0,H=0;
 function fit(){const dp=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dp;cv.height=H*dp;g.setTransform(dp,0,0,dp,0,0)}
 const sro=new ResizeObserver(fit);sro.observe(cv);
-function frame(){const col=getComputedStyle(cv.parentNode).color;g.clearRect(0,0,W,H);g.strokeStyle=col;g.globalAlpha=.55;g.lineWidth=1.6;g.beginPath();const mid=H*.48,amp=H*.3;
+function frame(){const col=getComputedStyle(cv.parentNode).color;g.clearRect(0,0,W,H);g.strokeStyle=col;g.globalAlpha=.4;g.lineWidth=1.6;g.beginPath();const mid=H*.48,amp=H*.3;
   if(an){an.getFloatTimeDomainData(abuf);let s0=0;for(let i=1;i<1024;i++)if(abuf[i-1]<0&&abuf[i]>=0){s0=i;break}const n=900;for(let i=0;i<n;i++){const x=i/(n-1)*W,y=mid-Math.max(-1,Math.min(1,abuf[s0+i]*2))*amp;i?g.lineTo(x,y):g.moveTo(x,y)}}
   else{g.moveTo(0,mid);g.lineTo(W,mid)}g.stroke();g.globalAlpha=1;requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
@@ -1583,7 +1584,7 @@ $('mfbar').addEventListener('keydown',e=>{if(!MF.ev)return;const k=e.key;let t=m
 <div class="oo" id="guide">
 <section class="oo-p" aria-labelledby="oo1"><div class="oo-in"><h2 id="oo1">Behind the console, four pipes and one key</h2><p style="margin-top:12px;max-width:64ch">Touch a pipe. You are pressing the same key every time. Only the length changes.</p><div class="oo-pp" id="oo-p"></div><div class="oo-pb" aria-hidden="true"><div>16′<small>one octave lower</small></div><div>8′<small>the note you press</small></div><div>4′<small>one octave higher</small></div><div>2′<small>two octaves higher</small></div></div><div class="oo-2"><div><p>An organ console looks like a cockpit the first time. It gets friendlier once you know that almost every stop belongs to one of four families. <b>Principals</b> (Prestant, Montre, Octave, Diapason) are the voice people think of as "organ": clear, firm, made to lead singing. <b>Flutes</b> (Gedekt, Bourdon, Holpijp, Rohrflute) are round and soft. <b>Strings</b> (Viola di Gamba, Salicional, Voix céleste) are thin and warm, and a celeste is tuned slightly off on purpose so it shimmers. <b>Reeds</b> (Trompet, Bazuin, Hobo, Cromorne) buzz like brass or woodwind. In the hall, reed names are usually printed in red, as many real consoles do.</p></div><div><p>The number under the name is a pipe length. 8′ sounds the note you press. 16′ sounds an octave lower, 4′ an octave higher, 2′ two octaves higher. Fractions such as 2⅔′ and 1⅗′ add a fifth or a third high above the note. Alone they sound strange. Mixed with an 8′ flute they turn into a new colour, which is how the Cornet and Sesquialtera get their nasal, singing tone. Roman numerals (Mixture IV, Cornet III) mean several small pipes sound together on every key.</p></div></div></div></section>
 <section class="oo-s" aria-labelledby="oo2"><div class="oo-in"><h2 id="oo2">What does the moment need?</h2><div class="oo-k" id="oo-k"></div><div class="oo-kt" id="oo-kt" aria-live="polite"></div><ul id="oo-kl" hidden><li><b>Quiet background:</b> one 8′ flute on the manual, Subbas 16′ and a Gedekt 8′ in the pedal. Good for prayer, reading or waiting for the bride.</li><li><b>Leading a hymn:</b> principals 8′, 4′ and 2′ on the Great, with 16′ and 8′ in the pedal. Keep the Mixture for the last verse.</li><li><b>Solo and accompaniment:</b> a Hobo 8′, Trompet 8′ or Cornet on one manual, two soft flutes on the other. Play the tune with the right hand and stay out of its way with the left.</li><li><b>Something mysterious:</b> strings with the Voix céleste, swell box half closed, low pedal. Hold the chord longer than feels polite.</li><li><b>Tonewheel start:</b> the first three drawbars of the upper manual all the way out, percussion on, rotary speaker slow. Switch the speaker to fast when you arrive somewhere.</li></ul><p>You do not have to build these by hand. The numbered pistons under the stops bring up ready registrations for each console, and the red 0 clears everything.</p></div></section>
-<section class="oo-w" aria-labelledby="oo3"><div class="oo-in"><h2 id="oo3">Twenty consoles. Sit at this one first.</h2><div class="oo-2"><ul style="font-size:19px"><li><b>You play in church:</b> start with Aurelia, Serafina or Willowmere. Two manuals, clear labels, nothing hidden.</li><li><b>You want three manuals:</b> Evangeline, Bluebell, Rosamund and Coronation give you a third keyboard for solos.</li><li><b>You came for the big sound:</b> Étoile Royale and Excelsior have the long echo. Northern Crown is the one for Bach.</li><li><b>You play jazz, gospel or rock:</b> Midnight Velvet and Crimson Fire have drawbars, percussion and a rotary speaker.</li><li><b>You like old cinemas:</b> Grand Paradise has tibias, a deep tremulant and no shame at all.</li></ul><div><h3>Your first five minutes</h3><ol><li><b>Pick a console.</b> There are twenty, from church organs to tonewheel and theatre styles.</li><li><b>Draw the stops first.</b> An organ is silent until a stop is on. Press piston 1 for a soft start, or 0 to cancel everything.</li><li><b>Play</b> with the mouse, touch, your computer keyboard, or MIDI keyboards and pedals.</li><li><b>Shape the sound</b> with the expression sliders, the tremulant and the couplers, which let one keyboard play the stops of another.</li></ol></div></div></div></section>
+<section class="oo-w" aria-labelledby="oo3"><div class="oo-in"><h2 id="oo3">Twenty consoles. Sit at this one first.</h2><div class="oo-2"><ul style="font-size:19px"><li><b>You play in church:</b> start with Amber Light, Campanile or Willowmere. Two manuals, clear labels, nothing hidden.</li><li><b>You want three manuals:</b> Evensong, Bluebird, Rosewood and Coronation give you a third keyboard for solos.</li><li><b>You came for the big sound:</b> Étoile Royale and Excelsior have the long echo. Northern Crown is the one for Bach.</li><li><b>You play jazz, gospel or rock:</b> Midnight Velvet and Crimson Fire have drawbars, percussion and a rotary speaker.</li><li><b>You like old cinemas:</b> Grand Paradise has tibias, a deep tremulant and no shame at all.</li></ul><div><h3>Your first five minutes</h3><ol><li><b>Pick a console.</b> There are twenty, from church organs to tonewheel and theatre styles.</li><li><b>Draw the stops first.</b> An organ is silent until a stop is on. Press piston 1 for a soft start, or 0 to cancel everything.</li><li><b>Play</b> with the mouse, touch, your computer keyboard, or MIDI keyboards and pedals.</li><li><b>Shape the sound</b> with the expression sliders, the tremulant and the couplers, which let one keyboard play the stops of another.</li></ol></div></div></div></section>
 <section class="oo-f" aria-labelledby="oo4"><div class="oo-in"><h2 id="oo4" style="text-align:center">Now, the feet</h2><div class="oo-pd" aria-hidden="true"><i></i><i class="k"></i><i></i><i class="k"></i><i></i><i></i><i class="k"></i><i></i><i class="k"></i><i></i><i class="k"></i><i></i><i></i><i class="k"></i><i></i><i class="k"></i><i></i><i></i></div><div class="oo-2" style="margin-top:44px"><div><p>Sit so that your knees are over the pedals and your weight is on the bench, not on your toes. Begin with the left foot alone and find C, then G, without looking. Once your foot knows that distance, most hymns are already possible, because the bass line keeps returning to those two notes and the F between them. On a computer keyboard the same idea works with the left hand on the bottom row: Z is C, and B is G.</p><p>A practice order that helps: play the melody alone, then the pedal alone, then the pedal with the melody, and add the left hand last. It feels slow. It is faster than learning all three at once and then unlearning the mistakes.</p></div><div><h3>With a song you already know</h3><p>Open the Song library and pick something you can already hum. The short tunes put the melody on the manual you choose, the chords on another manual and the bass on the pedals, so you can watch which keys go down and when. The complete pieces use your two hands and your feet the way the composer wrote them. Everything in the library is in the public domain, which means you may play and record them freely. If you have your own arrangement, save it as a MIDI file with the melody on channel 1, chords on channel 2 and bass on channel 3, and open it with the Open MIDI file button. Everything lands on the right keyboard by itself.</p></div></div></div></section>
 <section class="oo-m" aria-labelledby="oo5"><div class="oo-in"><h2 id="oo5">Notes left on the music stand</h2><dl><div><dt>I hear nothing</dt><dd>Most often no stop is drawn. Press 1 on your keyboard, then play again. Also check that your device is not muted.</dd></div><div><dt>My MIDI keyboard is silent</dt><dd><ul><li>Check that a stop is drawn. This is the reason more often than anything else.</li><li>Close other music programs. On Windows, many keyboards talk to one program at a time.</li><li>Unplug and reconnect the USB cable, then open MIDI setup again. The name of the keyboard should appear in the list.</li><li>If the notes come out an octave too low or too high, use the Octave buttons on the keyboard itself or in the hall.</li><li>In the browser version, use Chrome or Edge. The Windows and Mac app needs no browser at all.</li></ul></dd></div><div><dt>Two keyboards at once</dt><dd>Yes. Open MIDI setup and choose which division each keyboard or pedalboard plays.</dd></div><div><dt>I want to keep what I played</dt><dd><p>Press Record and choose a portrait video for reels, a landscape video, or the sound alone. The whole console is in the picture, with every key you press. Press Stop when you finish, then download the file. Record the same hymn once a week and keep the files. After a month, listen to the first one. It is the kindest teacher you will ever have, and it never raises its voice. If a piece goes wrong in the same place each time, record only those four bars, slowly, until the recording bores you. Then put the piece back together and play it to somebody.</p></dd></div><div><dt>An app to download</dt><dd>Yes, for Windows and Mac. It is free, works without the internet and has the same twenty organs. The buttons are on the start page, under Keep the hall on your computer.</dd></div><div><dt>Are the real builders involved?</dt><dd>No. The consoles are drawn and voiced in the style of well-known makers. Organ Hall is not connected with any of them.</dd></div></dl></div></section>
 </div>
